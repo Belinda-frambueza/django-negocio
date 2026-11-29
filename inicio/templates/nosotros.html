@@ -1,63 +1,152 @@
 {% extends 'base.html' %}
 
-{% block title %}Nosotros | Mi Sistema{% endblock %}
+{% block title %}Nosotros | Tiendita de la esquina{% endblock %}
 
 {% block content %}
 <style>
-  .nosotros-card {
-    max-width: 720px;
-    margin: 2rem auto;
-    padding: 2rem;
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    font-family: system-ui, -apple-system, sans-serif;
+  .nosotros-wrapper {
+    max-width: 780px;
+    margin: 2.5rem auto;
+    padding: 0 1rem;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   }
+
+  .nosotros-card {
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    border: 1px solid #f1f5f9;
+  }
+
+  .nosotros-banner {
+    background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+    color: #ffffff;
+    padding: 2rem;
+  }
+
   .nosotros-badge {
     display: inline-block;
-    background: #e6f4ea;
-    color: #137333;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    color: #ffffff;
+    font-size: 0.8rem;
     font-weight: 600;
-    padding: 0.25rem 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
     border-radius: 999px;
-    font-size: 0.875rem;
     margin-bottom: 0.75rem;
   }
+
   .nosotros-titulo {
-    margin: 0 0 0.75rem;
-    font-size: 1.75rem;
-    color: #1f2937;
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
   }
+
+  .nosotros-subtitulo {
+    margin: 0.5rem 0 0;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1rem;
+  }
+
+  .nosotros-cuerpo {
+    padding: 2rem;
+  }
+
   .nosotros-texto {
-    color: #4b5563;
-    line-height: 1.6;
-    margin-bottom: 1.25rem;
+    color: #334155;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 0 0 1.5rem;
   }
-  .nosotros-direccion {
-    background: #f9fafb;
-    border-left: 4px solid #2563eb;
-    padding: 0.875rem 1rem;
-    border-radius: 6px;
-    color: #111827;
-    margin-bottom: 1.5rem;
+
+  .nosotros-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.75rem;
   }
-  .nosotros-acciones {
-    margin-top: 1rem;
+
+  .nosotros-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0d9488;
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .nosotros-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+  }
+
+  .nosotros-box-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #0f766e;
+    margin-bottom: 0.35rem;
+  }
+
+  .nosotros-box-texto {
+    margin: 0;
+    color: #1e293b;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .btn-bonito {
+    display: inline-block;
+    text-decoration: none;
+    background: #0f766e;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.7rem 1.35rem;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn-bonito:hover {
+    background: #115e59;
+    transform: translateY(-1px);
+    color: #ffffff;
   }
 </style>
 
-<section class="nosotros-card">
-  <span class="nosotros-badge">Sobre nosotros</span>
-  <h1 class="nosotros-titulo">Tiendita de la esquina</h1>
-  <p class="nosotros-texto">
-    Somos una tienda local enfocada en ofrecer productos prácticos, frescos y de uso diario
-    con atención cercana y rápida para toda la comunidad.
-  </p>
-  <div class="nosotros-direccion">
-    <strong>Dirección:</strong> calle colorin los olivos y municipio de Chimalhuacán 
-  </div>
-  <div class="nosotros-acciones">
-    <a href="{% url 'inicio' %}" class="btn btn-secondary">Volver a Inicio</a>
-  </div>
-</section>
+<div class="nosotros-wrapper">
+  <section class="nosotros-card">
+    <div class="nosotros-banner">
+      <span class="nosotros-badge">Conócenos</span>
+      <h1 class="nosotros-titulo">Tiendita de la esquina</h1>
+      <p class="nosotros-subtitulo">Cerca de ti todos los días con lo que necesitas al instante</p>
+    </div>
+
+    <div class="nosotros-cuerpo">
+      <p class="nosotros-texto">
+        En <strong>Tiendita de la esquina</strong> nos encanta acompañarte en tu día a día con
+        productos prácticos, botanas, bebidas y básicos del hogar a buen precio y con trato amable.
+      </p>
+
+      <div class="nosotros-info-grid">
+        <div class="nosotros-box">
+          <span class="nosotros-box-label">Dirección</span>
+          <p class="nosotros-box-texto">Escribe aquí tu calle, número, colonia y ciudad</p>
+        </div>
+
+        <div class="nosotros-box">
+          <span class="nosotros-box-label">Horario</span>
+          <p class="nosotros-box-texto">Lunes a domingo · 8:00 a.m. a 10:00 p.m.</p>
+        </div>
+      </div>
+
+      <a href="{% url 'inicio' %}" class="btn-bonito">Volver a Inicio</a>
+    </div>
+  </section>
+</div>
 {% endblock %}
