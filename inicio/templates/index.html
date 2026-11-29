@@ -12,6 +12,7 @@
         Gestión de productos
     </h1>
 
+    {% if user.is_authenticated %}
     <div class="card shadow-sm mb-4">
 
         <div class="card-header bg-primary text-white">
@@ -49,6 +50,13 @@
 
         </div>
     </div>
+    {% else %}
+    <div class="mb-3 text-end">
+        <a href="/admin/login/?next=/" class="btn btn-outline-primary btn-sm">
+            Iniciar sesión para gestionar productos
+        </a>
+    </div>
+    {% endif %}
 
     <div class="card shadow-sm">
 
